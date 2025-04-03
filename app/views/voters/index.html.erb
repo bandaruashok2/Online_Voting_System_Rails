@@ -1,0 +1,50 @@
+<%# Include Bootstrap if not already added in application.html.erb %>
+<%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" %>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4 text-primary">Registered Voters</h1>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered text-center align-middle shadow-lg">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Email</th>
+          <th>Voter ID</th>
+          <th>Registered At</th>
+          <th>Election</th>
+          <th>Voted For</th>
+                    <th>Actions</th> <!-- New Column for Delete Button -->
+
+        </tr>
+      </thead>
+      <tbody>
+        <% @voters.each do |voter| %>
+          <tr class="<%= cycle('table-light', 'table-secondary') %>">
+            <td><%= voter.id %></td>
+            <td><%= voter.name %></td>
+            <td><%= voter.age %></td>
+            <td><%= voter.gender.capitalize %></td>
+            <td><%= voter.email %></td>
+            <td><%= voter.voter_id %></td>
+            <td><%= voter.created_at.strftime("%B %d, %Y %I:%M %p") %></td>
+            <td>
+              <%= voter.vote&.election&.name || "N/A" %>  <%# Display Election Name if Available %>
+            </td>
+            <td>
+              <%= voter.vote&.party&.name || "Not Voted" %>  <%# Display Voted Party if Available %>
+            </td>
+            <td>
+              <%= button_to "🗑️ Delete", voter_path(voter), method: :delete, 
+                          data: { confirm: "Are you sure you want to delete this voter?" }, 
+                          class: "btn btn-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

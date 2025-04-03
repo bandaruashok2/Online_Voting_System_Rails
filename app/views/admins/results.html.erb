@@ -1,0 +1,171 @@
+<!-- app/views/admin/results.html.erb -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-4">
+  <h1 class="text-center mb-4 text-primary">🏆 Election Results</h1>
+
+  <!-- Elections List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">🗳️ All Elections</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Date Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @elections.each do |election| %>
+            <tr>
+              <td><strong><%= election.name %></strong></td>
+              <td><%= election.description %></td>
+              <td><%= election.created_at.strftime("%B %d, %Y") %></td>
+              <td>
+                <%= link_to "View Details", election_path(election), class: "btn btn-outline-primary btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Parties List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">🎉 All Parties</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Votes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @parties.each do |party| %>
+            <tr>
+              <td>
+                <%= link_to party.name, election_party_path(party.election, party), class: "text-decoration-none text-dark fw-bold" %>
+              </td>
+              <td><span class="badge bg-primary"><%= party.votes.count %> Votes</span></td>
+              <td>
+                <%= link_to "View Party", election_party_path(party.election, party), class: "btn btn-outline-success btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Voters List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-warning text-dark">
+      <h5 class="mb-0">🗳️ All Voters</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Votes Cast</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @voters.each do |voter| %>
+            <tr>
+              <td><%= voter.name %></td>
+              <td><%= voter.email %></td>
+              <td><span class="badge bg-info"><%= voter.votes.count %> Votes</span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Votes List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0">🗳️ All Votes</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Voter</th>
+            <th>Party</th>
+            <th>Candidate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @votes.each do |vote| %>
+            <tr>
+              <td><%= vote.voter.name %></td>
+              <td><%= vote.candidate.party.name if vote.candidate.present? %></td>
+              <td><%= vote.candidate.name if vote.candidate.present? %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Votes by Party Chart -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">📊 Votes by Party</h5>
+    </div>
+    <div class="card-body text-center">
+      <canvas id="votesChart" class="w-100"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var partyNames = <%= raw @party_names.to_json %>;
+    var partyVoteCounts = <%= raw @party_vote_counts.to_json %>;
+  
+    if (partyNames.length === 0 || partyVoteCounts.length === 0) {
+      console.error("No data for chart");
+      return;
+    }
+  
+    var ctx = document.getElementById('votesChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',  // Changed from 'pie' to 'bar'
+      data: {
+        labels: partyNames,
+        datasets: [{
+          label: 'Votes',
+          data: partyVoteCounts,
+          backgroundColor: ['#3498db', '#e74c3c', '#2ecc71', '#f39c12'],
+          borderColor: ['#2980b9', '#c0392b', '#27ae60', '#f39c12'],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  });
+  
+</script>
+

@@ -1,0 +1,50 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card p-4 shadow-lg" style="width: 450px;">
+    <h2 class="text-center mb-3">📝 Voter Registration</h2>
+
+    <%= form_with model: @voter, url: election_voters_path(@election), local: true do |form| %>
+
+      <div class="mb-3">
+        <%= form.label :name, class: "form-label fw-bold" %>
+        <%= form.text_field :name, class: "form-control", required: true, placeholder: "Enter your full name" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :age, class: "form-label fw-bold" %>
+        <%= form.number_field :age, class: "form-control", required: true, min: 18, placeholder: "Enter your age" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :gender, class: "form-label fw-bold" %>
+        <%= form.select :gender, ["Male", "Female", "Other"], {}, class: "form-select", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :email, class: "form-label fw-bold" %>
+        <%= form.email_field :email, class: "form-control", required: true, placeholder: "Enter your email" %>
+      </div>
+
+      <!-- Election Selection Dropdown -->
+      <div class="mb-3">
+        <%= form.label :election_id, "Select Election", class: "form-label fw-bold" %>
+        <%= form.collection_select :election_id, Election.all, :id, :name, { prompt: "Choose an Election" }, class: "form-select", required: true %>
+      </div>
+
+      <div class="d-grid">
+        <%= form.submit "Register", class: "btn btn-success fw-bold" %>
+      </div>
+
+    <% end %> <!-- Closing form_with block -->
+
+    <% if flash[:alert] %>
+      <p class="text-danger mt-3 text-center fw-bold"><%= flash[:alert] %></p>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  body {
+    background: url('your-background-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>

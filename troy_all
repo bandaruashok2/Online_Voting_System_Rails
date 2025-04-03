@@ -1,0 +1,29 @@
+=> 
+[[32m#<Party:0x0000790e1388e3a8[0m
+  id: [34m[1m1[0m,
+  name: [31m[1m"[0m[31mParty A[0m[31m[1m"[0m,
+  candidate_name: [31m[1m"[0m[31mJohn Doe[0m[31m[1m"[0m,
+  image: [31m[1m"[0m[31mparty_a.jpg[0m[31m[1m"[0m,
+  created_at: [31m[1m"[0m[31m2025-03-16 06:27:31.588169000 +0000[0m[31m[1m"[0m,
+  updated_at: [31m[1m"[0m[31m2025-03-16 06:27:31.588169000 +0000[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Party:0x0000790e13e50520[0m
+  id: [34m[1m2[0m,
+  name: [31m[1m"[0m[31mParty B[0m[31m[1m"[0m,
+  candidate_name: [31m[1m"[0m[31mJane Smith[0m[31m[1m"[0m,
+  image: [31m[1m"[0m[31mparty_b.jpg[0m[31m[1m"[0m,
+  created_at: [31m[1m"[0m[31m2025-03-16 06:27:31.605082000 +0000[0m[31m[1m"[0m,
+  updated_at: [31m[1m"[0m[31m2025-03-16 06:27:31.605082000 +0000[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Party:0x0000790e13e50160[0m
+  id: [34m[1m3[0m,
+  name: [31m[1m"[0m[31mParty C[0m[31m[1m"[0m,
+  candidate_name: [31m[1m"[0m[31mMichael Brown[0m[31m[1m"[0m,
+  image: [31m[1m"[0m[31mparty_c.jpg[0m[31m[1m"[0m,
+  created_at: [31m[1m"[0m[31m2025-03-16 06:27:31.614863000 +0000[0m[31m[1m"[0m,
+  updated_at: [31m[1m"[0m[31m2025-03-16 06:27:31.614863000 +0000[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Party:0x0000790e152cfb40[0m
+  id: [34m[1m4[0m,
+  name: [31m[1m"[0m[31mParty D[0m[31m[1m"[0m,
+  candidate_name: [31m[1m"[0m[31mAlice Green[0m[31m[1m"[0m,
+  image: [31m[1m"[0m[31mparty_d.jpg[0m[31m[1m"[0m,
+  created_at: [31m[1m"[0m[31m2025-03-16 06:27:31.625676000 +0000[0m[31m[1m"[0m,
+  updated_at: [31m[1m"[0m[31m2025-03-16 06:27:31.625676000 +0000[0m[31m[1m"[0m[32m>[0m]

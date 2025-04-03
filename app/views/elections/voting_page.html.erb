@@ -1,0 +1,22 @@
+<div class="container mt-5">
+  <h2 class="text-center">🗳 Cast Your Votttte</h2>
+  <p class="text-center">Select one candidate and confirm your vote.</p>
+
+  <div class="row justify-content-center">
+    <% @candidates.each do |candidate| %>
+      <div class="col-md-4">
+        <div class="card shadow-lg text-center p-3">
+          <h4><%= candidate.name %></h4>
+          <p>Party: <strong><%= candidate.party %></strong></p>
+          <p>
+            # <img src="<%= candidate.logo_url %>" alt="<%= candidate.party %>" width="100">
+            <%= image_tag candidate.party_logo, width: 100, alt: candidate.party if candidate.party_logo.attached? %>
+          </p>
+        #   <%= button_to "Vote", vote_path(candidate_id: candidate.id), method: :post, class: "btn btn-success fw-bold" %>
+        <%= button_to "Vote", election_votes_path(@election, candidate_id: candidate.id), method: :post, class: "btn btn-success fw-bold" %>
+
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

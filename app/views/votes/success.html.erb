@@ -1,0 +1,106 @@
+<div class="container text-center mt-5">
+  <h2 class="text-success fw-bold mb-3">Vote Cast Successfully! ✅</h2>
+  <p class="text-primary mb-4">Your vote has been recorded successfully.</p>
+  
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped w-50 mx-auto mt-4 shadow-lg rounded">
+      <thead>
+        <tr>
+          <th class="bg-primary text-white text-center">Voter Information</th>
+          <th class="bg-primary text-white text-center">Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="bg-secondary text-white">Voter Name</th>
+          <td class="text-dark"><%= @vote.voter.name %></td>
+        </tr>
+        <tr>
+          <th class="bg-secondary text-white">Age</th>
+          <td class="text-dark"><%= @vote.voter.age %></td>
+        </tr>
+        <tr>
+          <th class="bg-secondary text-white">Email</th>
+          <td class="text-dark"><%= @vote.voter.email %></td>
+        </tr>
+        <tr>
+          <th class="bg-secondary text-white">Voted Party</th>
+          <td class="text-dark"><%= @vote.party.name %></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <a href="<%= root_path %>" class="btn btn-primary mt-4 fw-bold rounded-pill px-4 py-2">Go to Home</a>
+</div>
+
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: url('your-background-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .table {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.85); 
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  th, td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px;
+    font-size: 1.1rem;
+  }
+
+  th.bg-primary {
+    background-color: #007bff;
+  }
+
+  th.bg-secondary {
+    background-color: #6c757d;
+  }
+
+  td {
+    background-color: #f8f9fa;
+    color: #495057;
+  }
+
+  td.text-dark {
+    color: #333;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+  }
+
+  .table-responsive {
+    margin-top: 20px;
+  }
+</style>

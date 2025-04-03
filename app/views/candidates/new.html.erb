@@ -1,0 +1,39 @@
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white text-center">
+      <h4 class="mb-0">🗳️ Add a New Candidate</h4>
+    </div>
+    <div class="card-body">
+      <%= form_with(model: [@election, @candidate], local: true, html: { multipart: true, class: "needs-validation", novalidate: true }) do |f| %>
+        
+        <!-- Candidate Name -->
+        <div class="mb-3">
+          <%= f.label :name, "Candidate Name", class: "form-label fw-bold" %>
+          <%= f.text_field :name, class: "form-control", required: true, placeholder: "Enter candidate name" %>
+        </div>
+
+        <!-- Select Party -->
+        <div class="mb-3">
+          <%= f.label :party_id, "Select Party", class: "form-label fw-bold" %>
+          <%= f.collection_select :party_id, Party.all, :id, :name, prompt: "Choose a party", class: "form-select" %>
+        </div>
+
+        <!-- Party Logo Upload -->
+        <div class="mb-3">
+          <%= f.label :party_logo, "Upload Party Logo", class: "form-label fw-bold" %>
+          <%= f.file_field :party_logo, class: "form-control", accept: "image/png, image/jpeg" %>
+          <small class="form-text text-muted">Accepted formats: JPG, PNG</small>
+        </div>
+
+        <%= f.hidden_field :election_id, value: @election.id %>
+
+        <!-- Submit Button -->
+        <div class="text-center">
+          <%= f.submit "➕ Add Candidate", class: "btn btn-success px-4" %>
+          <%= link_to "🔙 Back to Election", election_path(@election), class: "btn btn-secondary ms-2" %>
+        </div>
+
+      <% end %>
+    </div>
+  </div>
+</div>

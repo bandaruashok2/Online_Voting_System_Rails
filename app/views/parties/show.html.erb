@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <h1 class="text-center text-primary mb-4"><%= @party.name %> Details</h1>
+
+  <!-- Party Information -->
+  <div class="card shadow-lg mb-4 border-primary">
+    <div class="card-header bg-primary text-white">
+      <strong>🎉 Party Information</strong>
+    </div>
+    <div class="card-body">
+      <p><strong>📛 Party Name:</strong> <%= @party.name %></p>
+      <p><strong>🗳 Election:</strong> <%= @election.name if @election.present? %></p>
+      <p><strong>📊 Total Votes:</strong> <span class="badge bg-success fs-6"><%= @votes.count %></span></p>
+    </div>
+  </div>
+
+  <!-- List of Candidates in this Party -->
+  <div class="card shadow-lg mb-4 border-info">
+    <div class="card-header bg-info text-white">
+      <strong>👥 Candidates in this Party</strong>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Candidate Name</th>
+            <th>Votes Received</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @party.candidates.each do |candidate| %>
+            <tr>
+              <td><strong><%= candidate.name %></strong></td>
+              <td><span class="badge bg-warning fs-6"><%= candidate.votes.count %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- List of Voters who voted for this Party -->
+  <div class="card shadow-lg mb-4 border-success">
+    <div class="card-header bg-success text-white">
+      <strong>🗳 Voters Who Voted for this Party</strong>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Voter Name</th>
+            <th>Email</th>
+            <th>Voted Candidate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @voters.each do |voter| %>
+            <tr>
+              <td><%= voter.name %></td>
+              <td><%= voter.email %></td>
+              <td>
+                <span class="badge bg-secondary fs-6">
+                  <%= voter.votes.find_by(candidate_id: @party.candidates.pluck(:id))&.candidate&.name || 'N/A' %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-4">
+    <%= link_to "⬅ Back to Results", results_page_path, class: "btn btn-lg btn-outline-primary" %>
+  </div>
+</div>

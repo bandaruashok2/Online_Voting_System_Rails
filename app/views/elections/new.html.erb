@@ -1,0 +1,118 @@
+<h2 class="text-center mb-4">Create New Election</h2>
+
+<%= form_with model: @election, local: true, class: "card p-4 shadow-lg mt-3" do |f| %>
+  <div class="mb-3">
+    <%= f.label :name, "Election Name", class: "form-label" %>
+    <%= f.text_field :name, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :description, "Election Description", class: "form-label" %>
+    <%= f.text_area :description, class: "form-control", required: true %>
+  </div>
+
+  <%= f.submit "Create Election", class: "btn btn-success w-100 fw-bold" %>
+<% end %>
+
+
+
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+  }
+
+  h2 {
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    max-width: 500px;
+    border: none;
+  }
+
+  .form-label {
+    font-weight: bold;
+    color: #555;
+  }
+
+  .form-control {
+    border-radius: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 5px rgba(26, 188, 156, 0.5);
+  }
+
+  .btn-success {
+    background-color: #18bc9c;
+    border-color: #18bc9c;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: #16a085;
+    border-color: #16a085;
+  }
+
+  .countdown-timer {
+    background-color: #1abc9c;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+
+  #countdown {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+  }
+</style>
+
+<script>
+  // Set the date we're counting down to (e.g., election start time)
+  var electionStartDate = new Date("Mar 30, 2025 12:00:00").getTime();
+
+  // Update the countdown every 1 second
+  var countdownFunction = setInterval(function() {
+
+    // Get the current date and time
+    var now = new Date().getTime();
+
+    // Find the time remaining
+    var distance = electionStartDate - now;
+
+    // Time calculations for days, hours, minutes, and seconds
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Output the result in the element with id="countdown"
+    document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+    // If the countdown is over, display a message
+    if (distance < 0) {
+      clearInterval(countdownFunction);
+      document.getElementById("countdown").innerHTML = "Election Started!";
+    }
+  }, 1000);
+</script>

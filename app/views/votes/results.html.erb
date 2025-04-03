@@ -1,0 +1,20 @@
+<table class="table table-bordered text-center">
+  <thead class="table-dark">
+    <tr>
+      <th>Voter Name</th>
+      <th>Age</th>
+      <th>Email</th>
+      <th>Voted Party</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @votes.each do |vote| %>
+      <tr>
+        <td><%= vote.voter.name if vote.voter %></td>
+        <td><%= vote.voter.age if vote.voter %></td>
+        <td><%= vote.voter.email if vote.voter %></td>
+        <td><strong><%= vote.party.name if vote.party %></strong></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

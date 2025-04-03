@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-header bg-danger text-white text-center">
+      <h4>🗳️ You are already voted</h4>
+    </div>
+    <div class="card-body">
+      
+      <% if @voter_votes.present? %>
+        <h5 class="text-center text-success">You have successfully voted!</h5>
+
+        <table class="table table-bordered table-striped mt-3">
+          <thead class="table-dark text-center">
+            <tr>
+              <th>Party</th>
+              <th>Candidate</th>
+              <th>Election</th>
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <% @voter_votes.each do |vote| %>
+              <tr>
+                <td><%= vote.candidate.party.name if vote.candidate.present? %></td>
+                <td><%= vote.candidate.name if vote.candidate.present? %></td>
+                <td><%= vote.candidate.election.name if vote.candidate.present? %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+
+      <% else %>
+        <p class="text-center text-danger fw-bold">No vote records found.</p>
+
+        <!-- Bootstrap Modal -->
+        <div class="modal fade" id="voteConfirmationModal" tabindex="-1" aria-labelledby="voteModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title" id="voteModalLabel">Voting Confirmation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body text-center">
+                <p>Would you like to vote now?</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <a href="<%= voting_page_path %>" class="btn btn-primary">Yes, Vote Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-show modal on page load -->
+        <script>
+          document.addEventListener("DOMContentLoaded", function() {
+            var voteModal = new bootstrap.Modal(document.getElementById('voteConfirmationModal'));
+            voteModal.show();
+          });
+        </script>
+      <% end %>
+
+      <!-- Home Button -->
+      <div class="text-center mt-4">
+        <a href="<%= root_path %>" class="btn btn-outline-dark">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+</div>

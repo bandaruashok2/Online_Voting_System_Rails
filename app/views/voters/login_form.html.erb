@@ -1,0 +1,77 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card p-4 shadow-lg" style="width: 400px; border-radius: 15px;">
+    <h2 class="text-center mb-4 text-primary">🗳 Voter Login</h2>
+
+    <%= form_with url: voter_login_path, method: :post, local: true do |f| %>
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label fw-bold" %>
+        <%= f.text_field :name, class: "form-control", required: true, placeholder: "Enter your name" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :voter_id, "Voter ID", class: "form-label fw-bold" %>
+        <%= f.text_field :voter_id, class: "form-control", required: true, placeholder: "Enter your Voter ID" %>
+      </div>
+
+      <%= f.submit "Login", class: "btn btn-primary w-100 fw-bold" %>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <p class="text-danger mt-3 text-center fw-bold"><%= flash[:alert] %></p>
+    <% end %>
+
+    <div class="text-center mt-4">
+      <%= link_to "Back to Home", root_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background: url('https://static.vecteezy.com/system/resources/previews/023/323/657/non_2x/vote-it-s-your-right-text-with-voting-sign-on-linear-hand-against-blue-background-vector.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background for the card */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .card h2 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    color: #2e3b4e;
+  }
+
+  .btn {
+    font-weight: bold;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn:hover {
+    background-color: #0056b3; /* Change button color on hover */
+  }
+
+  .form-label {
+    font-size: 14px;
+    color: #333;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  .fw-bold {
+    font-weight: 700;
+  }
+</style>

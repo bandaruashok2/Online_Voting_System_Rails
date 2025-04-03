@@ -1,0 +1,28 @@
+<h2>Voting Results</h2>
+
+<% if @votes.any? %>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Voter Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Voted Party</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @votes.each do |vote| %>
+        <tr>
+          <td><%= vote.voter.name %></td>
+          <td><%= vote.voter.age %></td>
+          <td><%= vote.voter.email %></td>
+          <td><%= vote.party.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p style="color: green; font-weight: bold;">Voting completed successfully!</p>
+<% else %>
+  <p>No votes have been cast yet.</p>
+<% end %>

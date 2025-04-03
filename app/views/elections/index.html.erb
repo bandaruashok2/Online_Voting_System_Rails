@@ -1,0 +1,87 @@
+<%# app/views/elections/index.html.erb %>
+
+<h2 class="text-center mb-4">🗳 Elections</h2>
+
+
+<!-- Container for Elections List -->
+<div class="container">
+  <% @elections.each do |election| %>
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title"><%= election.name %></h5>
+        <p class="card-text"><%= election.description %></p>
+        <div class="d-flex justify-content-between">
+          <%= link_to "Manage", election_path(election), class: "btn btn-info btn-sm" %>
+          <%= button_to "Delete", election_path(election), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger btn-sm" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+      <!-- Home Button -->
+    <div class="text-center mb-4">
+      <%= link_to "Home", admins_dashboard_path, class: "btn btn-primary" %>
+    </div>
+
+</div>
+
+<style>
+  body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #343a40;
+  }
+
+  .card-text {
+    font-size: 1rem;
+    color: #6c757d;
+  }
+
+  .btn {
+    font-weight: bold;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+  }
+
+  .btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+  }
+
+  .btn-info:hover {
+    background-color: #117a8b;
+    border-color: #10707f;
+  }
+
+  .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+  }
+
+  .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+  }
+</style>
